@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T09:17:53.998884Z",
+  "_captured_run_id": "r_205c97f210434fe2b81d53b715f22667",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FOLLICULAR has 100 observations and 19 variables.",
+    "NOTE: PROC LOGISTIC is modeling the probability that cens=1.",
+    "NOTE: PROCEDURE LIFEREG used (Total process time):",
+    "NOTE: PROCEDURE PHREG used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,1639 @@
+                                          a quick look at the event freuencies   09:17 Thursday, December 31, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               cens    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                  0          18       18.00            18        18.00
+                                  1          60       60.00            78        78.00
+                                  2          22       22.00           100       100.00
+                             examine if the type specific hazard functions are proportional                            1
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LIFETEST Procedure
+
+                                                  Stratum 1: type = 1
+
+                                            Product-Limit Survival Estimates             
+
+                                                             Survival                    
+                                                             Standard    Number    Number
+                                 dftime  Survival   Failure     Error    Failed      Left
+                               --------  --------  --------  --------  --------  --------
+                                0.0000     1.0000         0         0         0       100
+                                0.0027          .         .         .         1        99
+                                0.0027          .         .         .         2        98
+                                0.0027          .         .         .         3        97
+                                0.0027          .         .         .         4        96
+                                0.0027          .         .         .         5        95
+                                0.0027          .         .         .         6        94
+                                0.0027          .         .         .         7        93
+                                0.0027          .         .         .         8        92
+                                0.0027          .         .         .         9        91
+                                0.0027     0.9000    0.1000    0.0300        10        90
+                                0.1506     0.8900    0.1100    0.0313        11        89
+                                0.1862     0.8800    0.1200    0.0325        12        88
+                                0.1999     0.8700    0.1300    0.0336        13        87
+                                0.2382     0.8600    0.1400    0.0347        14        86
+                                0.2409     0.8500    0.1500    0.0357        15        85
+                                0.3313     0.8400    0.1600    0.0367        16        84
+                                0.3669     0.8300    0.1700    0.0376        17        83
+                                0.3915     0.8200    0.1800    0.0384        18        82
+                                0.4052          .         .         .        19        81
+                                0.4052     0.8000    0.2000    0.0400        20        80
+                                0.4162          .         .         .        21        79
+                                0.4162     0.7800    0.2200    0.0414        22        78
+                                0.4572     0.7700    0.2300    0.0421        23        77
+                                0.5010     0.7600    0.2400    0.0427        24        76
+                                0.5695     0.7500    0.2500    0.0433        25        75
+                                0.7091     0.7400    0.2600    0.0439        26        74
+                                0.7118     0.7300    0.2700    0.0444        27        73
+                                0.7337     0.7200    0.2800    0.0449        28        72
+                                0.8077     0.7100    0.2900    0.0454        29        71
+                                0.9199     0.7000    0.3000    0.0458        30        70
+                                1.0705     0.6900    0.3100    0.0462        31        69
+                                1.1554     0.6800    0.3200    0.0466        32        68
+                                1.2841     0.6700    0.3300    0.0470        33        67
+                                1.2977     0.6600    0.3400    0.0474        34        66
+                                1.3306     0.6500    0.3500    0.0477        35        65
+                                1.4182     0.6400    0.3600    0.0480        36        64
+                                1.4374     0.6300    0.3700    0.0483        37        63
+                                1.4483     0.6200    0.3800    0.0485        38        62
+                                1.4812     0.6100    0.3900    0.0488        39        61
+                                1.5086     0.6000    0.4000    0.0490        40        60
+                                1.5195     0.5900    0.4100    0.0492        41        59
+                                1.6728     0.5800    0.4200    0.0494        42        58
+                                2.1273     0.5700    0.4300    0.0495        43        57
+                                2.1930     0.5600    0.4400    0.0496        44        56
+                                2.2861     0.5500    0.4500    0.0497        45        55
+                                2.6092     0.5400    0.4600    0.0498        46        54
+                                3.0582     0.5300    0.4700    0.0499        47        53
+                                3.1540     0.5200    0.4800    0.0500        48        52
+                                3.6085*         .         .         .        48        51
+                                4.0055     0.5098    0.4902    0.0500        49        50
+                                4.1478     0.4996    0.5004    0.0500        50        49
+                                5.6153     0.4894    0.5106    0.0500        51        48
+                                5.6235     0.4792    0.5208    0.0500        52        47
+                                5.6290*         .         .         .        52        46
+                                6.0452*         .         .         .        52        45
+                                6.1848     0.4686    0.5314    0.0500        53        44
+                                6.2231     0.4579    0.5421    0.0500        54        43
+                                6.5161*         .         .         .        54        42
+                                6.9733*         .         .         .        54        41
+                                8.4189*         .         .         .        54        40
+                                9.2512     0.4465    0.5535    0.0501        55        39
+                               10.0643*         .         .         .        55        38
+                               10.9459     0.4347    0.5653    0.0501        56        37
+                               11.1841     0.4230    0.5770    0.0501        57        36
+                               11.2745*         .         .         .        57        35
+                               11.6632*         .         .         .        57        34
+                               11.7317*         .         .         .        57        33
+                               12.4107*         .         .         .        57        32
+                               12.4189     0.4098    0.5902    0.0503        58        31
+                               13.0486     0.3965    0.6035    0.0503        59        30
+                               13.3333     0.3833    0.6167    0.0504        60        29
+                               14.4586*         .         .         .        60        28
+                               14.5736*         .         .         .        60        27
+                               14.9268*         .         .         .        60        26
+                               15.6851*         .         .         .        60        25
+                               16.0767*         .         .         .        60        24
+                               16.4791*         .         .         .        60        23
+                               16.8350*         .         .         .        60        22
+                               17.8426*         .         .         .        60        21
+                               18.4066*         .         .         .        60        20
+                               21.2649*         .         .         .        60        19
+                               24.6215*         .         .         .        60        18
+                               24.6297*         .         .         .        60        17
+                               24.7392*         .         .         .        60        16
+                               25.0103*         .         .         .        60        15
+                               25.1499*         .         .         .        60        14
+                               25.5305*         .         .         .        60        13
+                               25.6701*         .         .         .        60        12
+                               25.9274*         .         .         .        60        11
+                               26.0287*         .         .         .        60        10
+                               26.6420*         .         .         .        60         9
+                               27.3402*         .         .         .        60         8
+                               27.6769*         .         .         .        60         7
+                               28.3313*         .         .         .        60         6
+                               28.6105*         .         .         .        60         5
+                               28.7502*         .         .         .        60         4
+                               29.2567*         .         .         .        60         3
+                               29.3333*         .         .         .        60         2
+                               29.6674*         .         .         .        60         1
+                               31.1020*         .         .         .        60         0
+
+                               NOTE: The marked survival times are censored observations.
+
+
+                                      Summary Statistics for Time Variable dftime          
+                                                               
+                                                  Quartile Estimates                       
+
+                                               Point               95% Confidence Interval
+                                Percent     Estimate  Transform         [Lower       Upper)
+                            -----------  -----------  -----------  -----------  -----------
+                                     75            .  LOGLOG                 .            .
+                                     50       4.1478  LOGLOG            1.5086      13.0486
+                                     25       0.6393  LOGLOG            0.3669       1.2977
+
+
+                                                             Standard
+                                                       Mean     Error
+                                                   --------  --------
+                                                     6.7319    0.6048
+
+  NOTE: The mean survival time and its standard error were underestimated because the largest observation was censored
+  and the estimation was restricted to the largest event time.                                                        
+
+
+                                Summary of the Number of Censored and Uncensored Values  
+
+                                                                                  Percent
+                                Stratum  type         Total    Failed  Censored  Censored
+                               --------  --------  --------  --------  --------  --------
+                                      1  1              100        60        40     40.00
+                                  Total                 100        60        40     40.00
+
+                          examine the smoothed hazard plots using the kernel smoothing option                          2
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LIFETEST Procedure
+
+                                                  Stratum 1: type = 1
+
+                                            Product-Limit Survival Estimates             
+
+                                                             Survival                    
+                                                             Standard    Number    Number
+                                 dftime  Survival   Failure     Error    Failed      Left
+                               --------  --------  --------  --------  --------  --------
+                                0.0000     1.0000         0         0         0       100
+                                0.0027          .         .         .         1        99
+                                0.0027          .         .         .         2        98
+                                0.0027          .         .         .         3        97
+                                0.0027          .         .         .         4        96
+                                0.0027          .         .         .         5        95
+                                0.0027          .         .         .         6        94
+                                0.0027          .         .         .         7        93
+                                0.0027          .         .         .         8        92
+                                0.0027          .         .         .         9        91
+                                0.0027     0.9000    0.1000    0.0300        10        90
+                                0.1506     0.8900    0.1100    0.0313        11        89
+                                0.1862     0.8800    0.1200    0.0325        12        88
+                                0.1999     0.8700    0.1300    0.0336        13        87
+                                0.2382     0.8600    0.1400    0.0347        14        86
+                                0.2409     0.8500    0.1500    0.0357        15        85
+                                0.3313     0.8400    0.1600    0.0367        16        84
+                                0.3669     0.8300    0.1700    0.0376        17        83
+                                0.3915     0.8200    0.1800    0.0384        18        82
+                                0.4052          .         .         .        19        81
+                                0.4052     0.8000    0.2000    0.0400        20        80
+                                0.4162          .         .         .        21        79
+                                0.4162     0.7800    0.2200    0.0414        22        78
+                                0.4572     0.7700    0.2300    0.0421        23        77
+                                0.5010     0.7600    0.2400    0.0427        24        76
+                                0.5695     0.7500    0.2500    0.0433        25        75
+                                0.7091     0.7400    0.2600    0.0439        26        74
+                                0.7118     0.7300    0.2700    0.0444        27        73
+                                0.7337     0.7200    0.2800    0.0449        28        72
+                                0.8077     0.7100    0.2900    0.0454        29        71
+                                0.9199     0.7000    0.3000    0.0458        30        70
+                                1.0705     0.6900    0.3100    0.0462        31        69
+                                1.1554     0.6800    0.3200    0.0466        32        68
+                                1.2841     0.6700    0.3300    0.0470        33        67
+                                1.2977     0.6600    0.3400    0.0474        34        66
+                                1.3306     0.6500    0.3500    0.0477        35        65
+                                1.4182     0.6400    0.3600    0.0480        36        64
+                                1.4374     0.6300    0.3700    0.0483        37        63
+                                1.4483     0.6200    0.3800    0.0485        38        62
+                                1.4812     0.6100    0.3900    0.0488        39        61
+                                1.5086     0.6000    0.4000    0.0490        40        60
+                                1.5195     0.5900    0.4100    0.0492        41        59
+                                1.6728     0.5800    0.4200    0.0494        42        58
+                                2.1273     0.5700    0.4300    0.0495        43        57
+                                2.1930     0.5600    0.4400    0.0496        44        56
+                                2.2861     0.5500    0.4500    0.0497        45        55
+                                2.6092     0.5400    0.4600    0.0498        46        54
+                                3.0582     0.5300    0.4700    0.0499        47        53
+                                3.1540     0.5200    0.4800    0.0500        48        52
+                                3.6085*         .         .         .        48        51
+                                4.0055     0.5098    0.4902    0.0500        49        50
+                                4.1478     0.4996    0.5004    0.0500        50        49
+                                5.6153     0.4894    0.5106    0.0500        51        48
+                                5.6235     0.4792    0.5208    0.0500        52        47
+                                5.6290*         .         .         .        52        46
+                                6.0452*         .         .         .        52        45
+                                6.1848     0.4686    0.5314    0.0500        53        44
+                                6.2231     0.4579    0.5421    0.0500        54        43
+                                6.5161*         .         .         .        54        42
+                                6.9733*         .         .         .        54        41
+                                8.4189*         .         .         .        54        40
+                                9.2512     0.4465    0.5535    0.0501        55        39
+                               10.0643*         .         .         .        55        38
+                               10.9459     0.4347    0.5653    0.0501        56        37
+                               11.1841     0.4230    0.5770    0.0501        57        36
+                               11.2745*         .         .         .        57        35
+                               11.6632*         .         .         .        57        34
+                               11.7317*         .         .         .        57        33
+                               12.4107*         .         .         .        57        32
+                               12.4189     0.4098    0.5902    0.0503        58        31
+                               13.0486     0.3965    0.6035    0.0503        59        30
+                               13.3333     0.3833    0.6167    0.0504        60        29
+                               14.4586*         .         .         .        60        28
+                               14.5736*         .         .         .        60        27
+                               14.9268*         .         .         .        60        26
+                               15.6851*         .         .         .        60        25
+                               16.0767*         .         .         .        60        24
+                               16.4791*         .         .         .        60        23
+                               16.8350*         .         .         .        60        22
+                               17.8426*         .         .         .        60        21
+                               18.4066*         .         .         .        60        20
+                               21.2649*         .         .         .        60        19
+                               24.6215*         .         .         .        60        18
+                               24.6297*         .         .         .        60        17
+                               24.7392*         .         .         .        60        16
+                               25.0103*         .         .         .        60        15
+                               25.1499*         .         .         .        60        14
+                               25.5305*         .         .         .        60        13
+                               25.6701*         .         .         .        60        12
+                               25.9274*         .         .         .        60        11
+                               26.0287*         .         .         .        60        10
+                               26.6420*         .         .         .        60         9
+                               27.3402*         .         .         .        60         8
+                               27.6769*         .         .         .        60         7
+                               28.3313*         .         .         .        60         6
+                               28.6105*         .         .         .        60         5
+                               28.7502*         .         .         .        60         4
+                               29.2567*         .         .         .        60         3
+                               29.3333*         .         .         .        60         2
+                               29.6674*         .         .         .        60         1
+                               31.1020*         .         .         .        60         0
+
+                               NOTE: The marked survival times are censored observations.
+
+
+                                      Summary Statistics for Time Variable dftime          
+                                                               
+                                                  Quartile Estimates                       
+
+                                               Point               95% Confidence Interval
+                                Percent     Estimate  Transform         [Lower       Upper)
+                            -----------  -----------  -----------  -----------  -----------
+                                     75            .  LOGLOG                 .            .
+                                     50       4.1478  LOGLOG            1.5086      13.0486
+                                     25       0.6393  LOGLOG            0.3669       1.2977
+
+
+                                                             Standard
+                                                       Mean     Error
+                                                   --------  --------
+                                                     6.7319    0.6048
+
+  NOTE: The mean survival time and its standard error were underestimated because the largest observation was censored
+  and the estimation was restricted to the largest event time.                                                        
+
+
+                                Summary of the Number of Censored and Uncensored Values  
+
+                                                                                  Percent
+                                Stratum  type         Total    Failed  Censored  Censored
+                               --------  --------  --------  --------  --------  --------
+                                      1  1              100        60        40     40.00
+                                  Total                 100        60        40     40.00
+
+               a parametric test proposed by Cox and Oakes for testing the proportional hazard hypothesis              4
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information              
+
+                                      Data Set                   WORK.FOLLICULAR  
+                                      Response Variable          cens             
+                                      Number of Response Levels  2                
+                                      Model                      generalized logit
+                                      Optimization Technique     Newton-Raphson   
+
+
+                                           Number of Observations Read     82
+                                           Number of Observations Used     82
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value   cens  Frequency
+
+                                                     1      1         60
+                                                     2      2         22
+
+                                  Logits modeled use cens=2 as the reference category.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           97.375      46.877
+                                            SC            99.781      51.691
+                                            -2 Log L      95.375      42.877
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     52.4976      1      <.0001
+                                    Score                47.3267      1      <.0001
+                                    Wald                 20.4115      1      <.0001
+
+
+                                       Analysis of Maximum Likelihood Estimates              
+
+                                                             Standard        Wald            
+                          Parameter  cens      DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                          ---------  -----  -----  --------  --------  ----------  ----------
+                          Intercept  1          1    3.5665    0.7066     25.4736      <.0001
+                          dftime     1          1   -0.3571    0.0790     20.4115      <.0001
+
+
+                                                 Odds Ratio Estimates        
+
+                                                     Point      95% Wald
+                                          Effect  Estimate  Confidence Limits
+                                          ------  --------  --------  -------
+                                          dftime     0.700     0.599    0.817
+
+                         covariates effect via cox model: treating all event types as the same                         5
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                  The PHREG Procedure
+                                    
+                                                   Model Information          
+
+                                          Data Set            WORK.FOLLICULAR2
+                                          Dependent Variable  dftime          
+                                          Censoring Variable  cens            
+                                          Censoring Value(s)  0               
+                                          Ties Handling       BRESLOW         
+
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+                                                Class Level Information 
+
+                                                                Design
+                                               Class    Value  Variables
+                                               -------  -----  ---------
+                                               a        0              0
+                                                        1              1
+                         
+                                               clinstg  1              0
+                                                        2              1
+                         
+                                               chemo    0              0
+                                                        1              1
+
+
+                                   Summary of the Number of Event and Censored Values
+
+                                                                  Percent
+                                      Total     Event  Censored  Censored
+                                   --------  --------  --------  --------
+                                        100        82        18     18.00
+
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                 Model Fit Statistics       
+
+                                                         Without        With
+                                           Criterion  Covariates  Covariates
+                                           ---------  ----------  ----------
+                                           -2 LOG L      644.480     628.451
+                                           AIC           644.480     636.451
+                                           SBC           644.480     646.078
+
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     16.0292         4      0.0030
+                                   Score                19.7476         4      0.0006
+                                   Wald                 18.0850         4      0.0012
+
+
+                                                      Type 3 Tests               
+
+                                                                 Wald            
+                                       Effect          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       a                1     16.3480      <.0001
+                                       hgb              1      0.2539      0.6143
+                                       clinstg          1      0.0422      0.8373
+                                       chemo            1      1.5826      0.2084
+
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+                                           Parameter  Standard                            Hazard
+            Parameter                  DF   Estimate     Error  Chi-Square  Pr > ChiSq     Ratio  Label
+            ---------  --------  --------  ---------  --------  ----------  ----------  --------  ---------
+            a          1                1    1.11655   0.27615     16.3480      <.0001     3.054  a 1      
+            hgb                         1    0.00454   0.00901      0.2539      0.6143     1.005           
+            clinstg    2                1    0.04982   0.24255      0.0422      0.8373     1.051  clinstg 2
+            chemo      1                1    0.52286   0.41563      1.5826      0.2084     1.687  chemo 1  
+
+                                            consider only event of interest      09:17 Thursday, December 31, 2026     6
+
+                                                  The PHREG Procedure
+                                    
+                                                   Model Information          
+
+                                          Data Set            WORK.FOLLICULAR2
+                                          Dependent Variable  dftime          
+                                          Censoring Variable  cens            
+                                          Censoring Value(s)  0, 2            
+                                          Ties Handling       BRESLOW         
+
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+                                                Class Level Information 
+
+                                                                Design
+                                               Class    Value  Variables
+                                               -------  -----  ---------
+                                               a        0              0
+                                                        1              1
+                         
+                                               clinstg  1              0
+                                                        2              1
+                         
+                                               chemo    0              0
+                                                        1              1
+
+
+                                   Summary of the Number of Event and Censored Values
+
+                                                                  Percent
+                                      Total     Event  Censored  Censored
+                                   --------  --------  --------  --------
+                                        100        60        40     40.00
+
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                 Model Fit Statistics       
+
+                                                         Without        With
+                                           Criterion  Covariates  Covariates
+                                           ---------  ----------  ----------
+                                           -2 LOG L      504.609     494.921
+                                           AIC           504.609     502.921
+                                           SBC           504.609     511.298
+
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      9.6882         4      0.0460
+                                   Score                11.2364         4      0.0240
+                                   Wald                 10.6098         4      0.0313
+
+
+                                                      Type 3 Tests               
+
+                                                                 Wald            
+                                       Effect          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       a                1      9.2329      0.0024
+                                       hgb              1      0.0357      0.8501
+                                       clinstg          1      0.4030      0.5256
+                                       chemo            1      1.8313      0.1760
+
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+                                           Parameter  Standard                            Hazard
+            Parameter                  DF   Estimate     Error  Chi-Square  Pr > ChiSq     Ratio  Label
+            ---------  --------  --------  ---------  --------  ----------  ----------  --------  ---------
+            a          1                1    0.93371   0.30729      9.2329      0.0024     2.544  a 1      
+            hgb                         1   -0.00189   0.01001      0.0357      0.8501     0.998           
+            clinstg    2                1    0.17876   0.28160      0.4030      0.5256     1.196  clinstg 2
+            chemo      1                1    0.61143   0.45182      1.8313      0.1760     1.843  chemo 1  
+
+                                            consider only event of interest      09:17 Thursday, December 31, 2026     7
+
+                                                  The PHREG Procedure
+                                    
+                                                   Model Information          
+
+                                          Data Set            WORK.FOLLICULAR2
+                                          Dependent Variable  dftime          
+                                          Censoring Variable  evcens          
+                                          Censoring Value(s)  0               
+                                          Ties Handling       BRESLOW         
+
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+                                                Class Level Information 
+
+                                                                Design
+                                               Class    Value  Variables
+                                               -------  -----  ---------
+                                               a        0              0
+                                                        1              1
+                         
+                                               clinstg  1              0
+                                                        2              1
+                         
+                                               chemo    0              0
+                                                        1              1
+
+
+                                   Summary of the Number of Event and Censored Values
+
+                                                                  Percent
+                                      Total     Event  Censored  Censored
+                                   --------  --------  --------  --------
+                                        100        60        40     40.00
+
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                 Model Fit Statistics       
+
+                                                         Without        With
+                                           Criterion  Covariates  Covariates
+                                           ---------  ----------  ----------
+                                           -2 LOG L      504.609     494.921
+                                           AIC           504.609     502.921
+                                           SBC           504.609     511.298
+
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      9.6882         4      0.0460
+                                   Score                11.2364         4      0.0240
+                                   Wald                 10.6098         4      0.0313
+
+
+                                                      Type 3 Tests               
+
+                                                                 Wald            
+                                       Effect          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       a                1      9.2329      0.0024
+                                       hgb              1      0.0357      0.8501
+                                       clinstg          1      0.4030      0.5256
+                                       chemo            1      1.8313      0.1760
+
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+                                           Parameter  Standard                            Hazard
+            Parameter                  DF   Estimate     Error  Chi-Square  Pr > ChiSq     Ratio  Label
+            ---------  --------  --------  ---------  --------  ----------  ----------  --------  ---------
+            a          1                1    0.93371   0.30729      9.2329      0.0024     2.544  a 1      
+            hgb                         1   -0.00189   0.01001      0.0357      0.8501     0.998           
+            clinstg    2                1    0.17876   0.28160      0.4030      0.5256     1.196  clinstg 2
+            chemo      1                1    0.61143   0.45182      1.8313      0.1760     1.843  chemo 1  
+
+                                          consider the competing risk as event   09:17 Thursday, December 31, 2026     8
+
+                                                  The PHREG Procedure
+                                    
+                                                   Model Information          
+
+                                          Data Set            WORK.FOLLICULAR2
+                                          Dependent Variable  dftime          
+                                          Censoring Variable  cens            
+                                          Censoring Value(s)  0, 1            
+                                          Ties Handling       BRESLOW         
+
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+                                                Class Level Information 
+
+                                                                Design
+                                               Class    Value  Variables
+                                               -------  -----  ---------
+                                               a        0              0
+                                                        1              1
+                         
+                                               clinstg  1              0
+                                                        2              1
+                         
+                                               chemo    0              0
+                                                        1              1
+
+
+                                   Summary of the Number of Event and Censored Values
+
+                                                                  Percent
+                                      Total     Event  Censored  Censored
+                                   --------  --------  --------  --------
+                                        100        22        78     78.00
+
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                 Model Fit Statistics       
+
+                                                         Without        With
+                                           Criterion  Covariates  Covariates
+                                           ---------  ----------  ----------
+                                           -2 LOG L      139.872     125.745
+                                           AIC           139.872     133.745
+                                           SBC           139.872     138.109
+
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     14.1268         4      0.0069
+                                   Score                23.6422         4      <.0001
+                                   Wald                 16.7439         4      0.0022
+
+
+                                                      Type 3 Tests               
+
+                                                                 Wald            
+                                       Effect          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       a                1     12.6899      0.0004
+                                       hgb              1      2.9720      0.0847
+                                       clinstg          1      0.0467      0.8290
+                                       chemo            1      0.0182      0.8925
+
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+                                           Parameter  Standard                            Hazard
+            Parameter                  DF   Estimate     Error  Chi-Square  Pr > ChiSq     Ratio  Label
+            ---------  --------  --------  ---------  --------  ----------  ----------  --------  ---------
+            a          1                1    2.30319   0.64655     12.6899      0.0004    10.006  a 1      
+            hgb                         1    0.03776   0.02191      2.9720      0.0847     1.038           
+            clinstg    2                1   -0.11082   0.51309      0.0467      0.8290     0.895  clinstg 2
+            chemo      1                1    0.14512   1.07434      0.0182      0.8925     1.156  chemo 1  
+
+                                          consider the competing risk as event   09:17 Thursday, December 31, 2026     9
+
+                                                  The PHREG Procedure
+                                    
+                                                   Model Information          
+
+                                          Data Set            WORK.FOLLICULAR2
+                                          Dependent Variable  dftime          
+                                          Censoring Variable  crcens          
+                                          Censoring Value(s)  0               
+                                          Ties Handling       BRESLOW         
+
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+                                                Class Level Information 
+
+                                                                Design
+                                               Class    Value  Variables
+                                               -------  -----  ---------
+                                               a        0              0
+                                                        1              1
+                         
+                                               clinstg  1              0
+                                                        2              1
+                         
+                                               chemo    0              0
+                                                        1              1
+
+
+                                   Summary of the Number of Event and Censored Values
+
+                                                                  Percent
+                                      Total     Event  Censored  Censored
+                                   --------  --------  --------  --------
+                                        100        22        78     78.00
+
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                 Model Fit Statistics       
+
+                                                         Without        With
+                                           Criterion  Covariates  Covariates
+                                           ---------  ----------  ----------
+                                           -2 LOG L      139.872     125.745
+                                           AIC           139.872     133.745
+                                           SBC           139.872     138.109
+
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     14.1268         4      0.0069
+                                   Score                23.6422         4      <.0001
+                                   Wald                 16.7439         4      0.0022
+
+
+                                                      Type 3 Tests               
+
+                                                                 Wald            
+                                       Effect          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       a                1     12.6899      0.0004
+                                       hgb              1      2.9720      0.0847
+                                       clinstg          1      0.0467      0.8290
+                                       chemo            1      0.0182      0.8925
+
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+                                           Parameter  Standard                            Hazard
+            Parameter                  DF   Estimate     Error  Chi-Square  Pr > ChiSq     Ratio  Label
+            ---------  --------  --------  ---------  --------  ----------  ----------  --------  ---------
+            a          1                1    2.30319   0.64655     12.6899      0.0004    10.006  a 1      
+            hgb                         1    0.03776   0.02191      2.9720      0.0847     1.038           
+            clinstg    2                1   -0.11082   0.51309      0.0467      0.8290     0.895  clinstg 2
+            chemo      1                1    0.14512   1.07434      0.0182      0.8925     1.156  chemo 1  
+
+                                           test for beta_j = beta cross all j    09:17 Thursday, December 31, 2026    10
+
+                                                   Obs         p
+
+                                                    1     .000008488
+
+                               test for individual regression coefficient between models                              11
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                   Obs        p1             p2         p3         p4
+
+                                    1     .000001120    0.94035    0.40118    0.56110
+
+                            test for individual regression coefficients to see if they are 0                          12
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                        Obs         p1            p2         p3
+
+                                         1     0.83548    .000848153    0.14396
+
+                                        exponential model for event of interest                                       13
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        evcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        60
+                                       Right Censored Values     40
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      3
+                                       Name of Distribution      Exponential
+                                       Log Likelihood            -253.3716457
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood              506.743
+                                         AIC (smaller is better)        512.743
+                                         AICC (smaller is better)       512.993
+                                         BIC (smaller is better)        520.559
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                   -2 Log Likelihood                          420.871
+                                   Exponential AIC (smaller is better)        426.871
+                                   Exponential AICC (smaller is better)       427.121
+                                   Exponential BIC (smaller is better)        434.686
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     32.2601      <.0001
+                                          clinstg   1      1.5703      0.2102
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates             
+
+                                                   Standard   95% Confidence     Chi-
+                      Parameter      DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                      Intercept       1    3.5913    0.5163   2.5793   4.6033   48.37      <.0001
+                      a               1   -1.8278    0.3218  -2.4585  -1.1970   32.26      <.0001
+                      clinstg         1   -0.3653    0.2915  -0.9365   0.2060    1.57      0.2102
+                      Scale           0    1.0000    0.0000   1.0000   1.0000                    
+                      Weibull Shape   0    1.0000    0.0000   1.0000   1.0000                    
+
+
+                                            Lagrange Multiplier Statistics  
+
+                                           Parameter  Chi-Square  Pr > ChiSq
+
+                                           Scale         53.0756      <.0001
+
+                                          exponential model for competing risk   09:17 Thursday, December 31, 2026    14
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        crcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        22
+                                       Right Censored Values     78
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      3
+                                       Name of Distribution      Exponential
+                                       Log Likelihood            -44.05900957
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood               88.118
+                                         AIC (smaller is better)         94.118
+                                         AICC (smaller is better)        94.368
+                                         BIC (smaller is better)        101.934
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                   -2 Log Likelihood                          202.520
+                                   Exponential AIC (smaller is better)        208.520
+                                   Exponential AICC (smaller is better)       208.770
+                                   Exponential BIC (smaller is better)        216.336
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1      5.2101      0.0225
+                                          clinstg   1      0.2433      0.6219
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates             
+
+                                                   Standard   95% Confidence     Chi-
+                      Parameter      DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                      Intercept       1    3.5562    0.7565   2.0735   5.0388   22.10      <.0001
+                      a               1   -1.2501    0.5477  -2.3235  -0.1767    5.21      0.0225
+                      clinstg         1    0.2273    0.4609  -0.6761   1.1308    0.24      0.6219
+                      Scale           0    1.0000    0.0000   1.0000   1.0000                    
+                      Weibull Shape   0    1.0000    0.0000   1.0000   1.0000                    
+
+                                          weibull model for event of interest    09:17 Thursday, December 31, 2026    15
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        evcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        60
+                                       Right Censored Values     40
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      4
+                                       Name of Distribution      Weibull
+                                       Log Likelihood            -196.0803654
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood              392.161
+                                         AIC (smaller is better)        400.161
+                                         AICC (smaller is better)       400.582
+                                         BIC (smaller is better)        410.581
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                     -2 Log Likelihood                      306.288
+                                     Weibull AIC (smaller is better)        314.288
+                                     Weibull AICC (smaller is better)       314.709
+                                     Weibull BIC (smaller is better)        324.709
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     12.2075      0.0005
+                                          clinstg   1      0.8933      0.3446
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates             
+
+                                                   Standard   95% Confidence     Chi-
+                      Parameter      DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                      Intercept       1    4.6117    1.2865   2.0902   7.1333   12.85      0.0003
+                      a               1   -2.8774    0.8236  -4.4916  -1.2633   12.21      0.0005
+                      clinstg         1   -0.6923    0.7325  -2.1279   0.7433    0.89      0.3446
+                      Scale           1    2.6898    0.3063   2.1517   3.3625                    
+                      Weibull Shape   1    0.3718    0.0423   0.2974   0.4648                    
+
+                                            weibull model for competing risk     09:17 Thursday, December 31, 2026    16
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        crcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        22
+                                       Right Censored Values     78
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      4
+                                       Name of Distribution      Weibull
+                                       Log Likelihood            -35.16569619
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood               70.331
+                                         AIC (smaller is better)         78.331
+                                         AICC (smaller is better)        78.752
+                                         BIC (smaller is better)         88.752
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                     -2 Log Likelihood                      184.734
+                                     Weibull AIC (smaller is better)        192.734
+                                     Weibull AICC (smaller is better)       193.155
+                                     Weibull BIC (smaller is better)        203.154
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     11.4267      0.0007
+                                          clinstg   1      0.1733      0.6772
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates             
+
+                                                   Standard   95% Confidence     Chi-
+                      Parameter      DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                      Intercept       1    3.3085    0.3696   2.5842   4.0328   80.15      <.0001
+                      a               1   -0.9302    0.2752  -1.4696  -0.3909   11.43      0.0007
+                      clinstg         1    0.0927    0.2227  -0.3437   0.5291    0.17      0.6772
+                      Scale           1    0.4583    0.0737   0.3345   0.6281                    
+                      Weibull Shape   1    2.1818    0.3507   1.5922   2.9897                    
+
+                                     generalized gamma model for event of interest                                    17
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        evcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        60
+                                       Right Censored Values     40
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      5
+                                       Name of Distribution      Gamma
+                                       Log Likelihood            -192.5170061
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood              385.034
+                                         AIC (smaller is better)        395.034
+                                         AICC (smaller is better)       395.672
+                                         BIC (smaller is better)        408.060
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                      -2 Log Likelihood                    299.161
+                                      Gamma AIC (smaller is better)        309.161
+                                      Gamma AICC (smaller is better)       309.800
+                                      Gamma BIC (smaller is better)        322.187
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     14.8561      0.0001
+                                          clinstg   1      1.4835      0.2232
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates           
+
+                                                 Standard   95% Confidence     Chi-
+                        Parameter  DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                        Intercept   1    3.3504    1.3808   0.6441   6.0567    5.89      0.0152
+                        a           1   -3.6860    0.9563  -5.5604  -1.8117   14.86      0.0001
+                        clinstg     1   -1.0144    0.8329  -2.6468   0.6180    1.48      0.2232
+                        Scale       1    3.8425    0.3927   3.1450   4.6946                    
+                        Shape       1   -0.5479    0.5697  -1.6644   0.5687                    
+
+                                       generalized gamma model for competing risk                                     18
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        crcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        22
+                                       Right Censored Values     78
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      5
+                                       Name of Distribution      Gamma
+                                       Log Likelihood            -33.17526871
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood               66.351
+                                         AIC (smaller is better)         76.351
+                                         AICC (smaller is better)        76.989
+                                         BIC (smaller is better)         89.376
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                      -2 Log Likelihood                    180.753
+                                      Gamma AIC (smaller is better)        190.753
+                                      Gamma AICC (smaller is better)       191.391
+                                      Gamma BIC (smaller is better)        203.779
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1      3.7370      0.0532
+                                          clinstg   1      1.3554      0.2443
+
+
+                                   Analysis of Maximum Likelihood Parameter Estimates          
+
+                                                  Standard  95% Confidence     Chi-
+                         Parameter  DF  Estimate     Error      Limits       Square  Pr > ChiSq
+
+                         Intercept   1    2.3112    1.0675   0.2189  4.4034    4.69      0.0304
+                         a           1   -0.8734    0.4518  -1.7590  0.0121    3.74      0.0532
+                         clinstg     1    0.4371    0.3755  -0.2988  1.1731    1.36      0.2443
+                         Scale       1    0.6450    0.1217   0.4456  0.9336                    
+                         Shape       1   -1.0180    1.8283  -4.6015  2.5655                    
+
+                                         log normal model for event of interest                                       19
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        evcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        60
+                                       Right Censored Values     40
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      4
+                                       Name of Distribution      Lognormal
+                                       Log Likelihood            -192.9770702
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood              385.954
+                                         AIC (smaller is better)        393.954
+                                         AICC (smaller is better)       394.375
+                                         BIC (smaller is better)        404.375
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                    -2 Log Likelihood                        300.081
+                                    Lognormal AIC (smaller is better)        308.081
+                                    Lognormal AICC (smaller is better)       308.502
+                                    Lognormal BIC (smaller is better)        318.502
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     14.1715      0.0002
+                                          clinstg   1      1.0989      0.2945
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates           
+
+                                                 Standard   95% Confidence     Chi-
+                        Parameter  DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                        Intercept   1    3.7818    1.3186   1.1973   6.3663    8.22      0.0041
+                        a           1   -3.4533    0.9173  -5.2512  -1.6554   14.17      0.0002
+                        clinstg     1   -0.8194    0.7816  -2.3513   0.7126    1.10      0.2945
+                        Scale       1    3.6068    0.3582   2.9688   4.3819                    
+
+                                          log normal model for competing risk    09:17 Thursday, December 31, 2026    20
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        crcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        22
+                                       Right Censored Values     78
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      4
+                                       Name of Distribution      Lognormal
+                                       Log Likelihood            -33.47272682
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood               66.945
+                                         AIC (smaller is better)         74.945
+                                         AICC (smaller is better)        75.367
+                                         BIC (smaller is better)         85.366
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                    -2 Log Likelihood                        181.348
+                                    Lognormal AIC (smaller is better)        189.348
+                                    Lognormal AICC (smaller is better)       189.769
+                                    Lognormal BIC (smaller is better)        199.768
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     11.6343      0.0006
+                                          clinstg   1      1.3101      0.2524
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates           
+
+                                                 Standard   95% Confidence     Chi-
+                        Parameter  DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                        Intercept   1    2.8639    0.3670   2.1446   3.5831   60.90      <.0001
+                        a           1   -1.0194    0.2989  -1.6052  -0.4337   11.63      0.0006
+                        clinstg     1    0.2549    0.2227  -0.1816   0.6915    1.31      0.2524
+                        Scale       1    0.6073    0.0929   0.4500   0.8195                    
+
+                                        log logistic model for event of interest                                      21
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        evcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        60
+                                       Right Censored Values     40
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      4
+                                       Name of Distribution      LLogistic
+                                       Log Likelihood            -194.3130957
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood              388.626
+                                         AIC (smaller is better)        396.626
+                                         AICC (smaller is better)       397.047
+                                         BIC (smaller is better)        407.047
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                    -2 Log Likelihood                        302.753
+                                    LLogistic AIC (smaller is better)        310.753
+                                    LLogistic AICC (smaller is better)       311.175
+                                    LLogistic BIC (smaller is better)        321.174
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     10.9033      0.0010
+                                          clinstg   1      0.5038      0.4778
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates           
+
+                                                 Standard   95% Confidence     Chi-
+                        Parameter  DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                        Intercept   1    3.2758    1.3109   0.7065   5.8450    6.24      0.0125
+                        a           1   -3.1511    0.9543  -5.0214  -1.2807   10.90      0.0010
+                        clinstg     1   -0.5554    0.7824  -2.0889   0.9782    0.50      0.4778
+                        Scale       1    2.1301    0.2340   1.7174   2.6418                    
+
+                                         log logistic model for competing risk   09:17 Thursday, December 31, 2026    22
+
+                                                 The LIFEREG Procedure
+
+                                                   Model Information
+
+                                       Data Set                  WORK.FOLLICULAR2
+                                       Dependent Variable        Log(dftime)
+                                       Censoring Variable        crcens
+                                       Censoring Value(s)        0
+                                       Number of Observations    100
+                                       Noncensored Values        22
+                                       Right Censored Values     78
+                                       Left Censored Values      0
+                                       Interval Censored Values  0
+                                       Number of Parameters      4
+                                       Name of Distribution      LLogistic
+                                       Log Likelihood            -34.01203348
+
+
+                                         Number of Observations Read        100
+                                         Number of Observations Used        100
+
+
+                                                     Fit Statistics
+
+                                         -2 Log Likelihood               68.024
+                                         AIC (smaller is better)         76.024
+                                         AICC (smaller is better)        76.445
+                                         BIC (smaller is better)         86.445
+
+
+                                           Fit Statistics (Unlogged Response)
+
+                                    -2 Log Likelihood                        182.426
+                                    LLogistic AIC (smaller is better)        190.426
+                                    LLogistic AICC (smaller is better)       190.847
+                                    LLogistic BIC (smaller is better)        200.847
+
+
+                                                  Algorithm converged.
+
+
+                                             Type III Analysis of Effects    
+
+                                                             Wald            
+                                          Effect   DF  Chi-Square  Pr > ChiSq
+
+                                          a         1     13.8370      0.0002
+                                          clinstg   1      0.7312      0.3925
+
+
+                                  Analysis of Maximum Likelihood Parameter Estimates           
+
+                                                 Standard   95% Confidence     Chi-
+                        Parameter  DF  Estimate     Error       Limits       Square  Pr > ChiSq
+
+                        Intercept   1    2.9624    0.3756   2.2263   3.6985   62.22      <.0001
+                        a           1   -1.1041    0.2968  -1.6858  -0.5223   13.84      0.0002
+                        clinstg     1    0.1910    0.2234  -0.2468   0.6288    0.73      0.3925
+                        Scale       1    0.3463    0.0589   0.2481   0.4834                    
+
+                              test of difference on regression coefficients between models                            23
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.FOLLICULAR3
+                                      Response Variable          cens            
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     82
+                                           Number of Observations Used     82
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value   cens  Frequency
+
+                                                     1      1         60
+                                                     2      2         22
+
+                                             Probability modeled is cens=1.
+
+
+                                                Class Level Information  
+
+                                                                Design
+                                               Class  Value   Variables
+                                               -----  -----  -----  -----
+                                               a      1          1      0
+                                                      0          0      1
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           97.375      38.417
+                                            SC            99.781      48.044
+                                            -2 Log L      95.375      30.417
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     64.9580      3      <.0001
+                                    Score                26.5157      3      <.0001
+                                    Wald                 11.8919      3      0.0078
+
+
+                                               Type 3 Analysis of Effects      
+
+                                                               Wald            
+                                         Effect      DF  Chi-Square  Pr > ChiSq
+                                         -------  -----  ----------  ----------
+                                         ldftime      1     11.5943      0.0007
+                                         a            1      2.1589      0.1417
+                                         clinstg      1      2.9286      0.0870
+
+
+                                       Analysis of Maximum Likelihood Estimates              
+
+                                                             Standard        Wald            
+                          Parameter            DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                          ---------  -----  -----  --------  --------  ----------  ----------
+                          Intercept             1    5.2353    2.5722      4.1428      0.0418
+                          ldftime               1   -3.5606    1.0457     11.5943      0.0007
+                          a          1          1   -2.1247    1.4461      2.1589      0.1417
+                          a          0          0         0         .           .           .
+                          clinstg               1    1.8457    1.0785      2.9286      0.0870
+
+
+                                                 Odds Ratio Estimates         
+
+                                                      Point      95% Wald
+                                         Effect    Estimate  Confidence Limits
+                                         --------  --------  -------  --------
+                                         ldftime      0.028    0.004     0.221
+                                         a 1 vs 0     0.119    0.007     2.033
+                                         clinstg      6.332    0.765    52.433
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   96.7  Somers' D  0.935
+                             Percent Discordant    3.3  Gamma      0.935
+                             Percent Tied          0.0  Tau-a      0.372
+                             Pairs                1320  c          0.967
+
+                              test of difference on regression coefficients between models                            24
+                                                                                 09:17 Thursday, December 31, 2026
+
+                                                  The PHREG Procedure
+                                    
+                                                   Model Information          
+
+                                          Data Set            WORK.FOLLICULAR2
+                                          Dependent Variable  dftime          
+                                          Censoring Variable  cens            
+                                          Censoring Value(s)  0               
+                                          Ties Handling       BRESLOW         
+
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+                                                Class Level Information 
+
+                                                                Design
+                                               Class    Value  Variables
+                                               -------  -----  ---------
+                                               a        0              0
+                                                        1              1
+                         
+                                               clinstg  1              0
+                                                        2              1
+
+
+                                   Summary of the Number of Event and Censored Values
+
+                                                                  Percent
+                                      Total     Event  Censored  Censored
+                                   --------  --------  --------  --------
+                                        100        82        18     18.00
+
+
+                                                  Convergence Status              
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                 Model Fit Statistics       
+
+                                                         Without        With
+                                           Criterion  Covariates  Covariates
+                                           ---------  ----------  ----------
+                                           -2 LOG L      644.480     630.213
+                                           AIC           644.480     634.213
+                                           SBC           644.480     639.027
+
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     14.2672         2      0.0008
+                                   Score                17.9797         2      0.0001
+                                   Wald                 16.4649         2      0.0003
+
+
+                                                      Type 3 Tests               
+
+                                                                 Wald            
+                                       Effect          DF  Chi-Square  Pr > ChiSq
+                                       --------  --------  ----------  ----------
+                                       a                1     15.8539      <.0001
+                                       clinstg          1      0.1777      0.6733
+
+
+                                       Analysis of Maximum Likelihood Estimates                            
+
+                                           Parameter  Standard                            Hazard
+            Parameter                  DF   Estimate     Error  Chi-Square  Pr > ChiSq     Ratio  Label
+            ---------  --------  --------  ---------  --------  ----------  ----------  --------  ---------
+            a          1                1    1.09521   0.27506     15.8539      <.0001     2.990  a 1      
+            clinstg    2                1    0.09867   0.23404      0.1777      0.6733     1.104  clinstg 2
+

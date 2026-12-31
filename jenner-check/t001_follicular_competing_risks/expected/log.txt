@@ -1,0 +1,680 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data follicular_in;
+4          	infile datalines dsd truncover;
+5          	length path1 $4 relsite $1 ch $1 rt $1 resp $2;
+6          	input age path1 $ hgb ldh clinstg blktxcat relsite $ ch $ rt $ survtime stat dftime dfcens resp $ stnum;
+7          datalines;
+108        ;
+109        run;
+
+NOTE: The data set WORK.FOLLICULAR_IN has 100 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110
+111        /*create necessary indicator variables
+112        for event of interest and competing risk*/
+113        /*create agegroup dichotomized at 65*/
+114        /*event of interest: failure from disease, either no response to
+115        treatment or relapse*/
+116        /*competing risk: death without failure*/
+117        /*time to event: dftime*/
+118
+119        data follicular;
+120        	set follicular_in;
+121        	a = (age > 65)+ 0;
+122        	/*we name evcens as the indicator for event of interest*/
+123        	if resp = 'NR' or relsite ^= ' ' then evcens = 1;
+124        	else evcens = 0;
+125        	/*we name crcens as the indicator for competing risk*/
+126        	if resp = 'CR' and relsite = ' ' and stat = 1 then crcens = 1;
+127        	else crcens = 0;
+128        	/*we also define a general indicator for all types of events*/
+129        	/*cens = 0(cesoring), 1(event of interest), 2(competing risk)*/
+130        	cens = evcens + 2*crcens;
+131        run;
+
+NOTE: There were 100 observations read from the data set WORK.FOLLICULAR_IN.
+NOTE: The data set WORK.FOLLICULAR has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        /*estimates and tests without covariates*/
+134
+135        /*we ask whether the type-specific hazard functions are the same for all
+136        event types*/
+137
+138        /*first a quick look at the frequencies*/
+139        title "a quick look at the event freuencies";
+140        proc freq data=follicular;
+141        	table cens;
+142        run;
+NOTE: There were 100 observations read from the data set WORK.FOLLICULAR.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143
+144        /*a formal test*/
+145        /*we have 541 - 193 = 348 all types of events*/
+146        /*so the expected value given equal type-specific hazard function is
+147        348/2 = 174*/
+148        /*a Pearson chi square statistic is then (272 - 174)^2/174  with degree of freedom 1*/
+149        /*p value <0.0001 and hence reject the null that type-specific hazard function is the same
+150        for different events*/
+151
+152        /*examine if the type specific hazard functions are proportional*/
+153        data failure;
+154        	set follicular;
+155        	event = (cens = 1);
+156        	type = 1;
+157        run;
+
+NOTE: There were 100 observations read from the data set WORK.FOLLICULAR.
+NOTE: The data set WORK.FAILURE has 100 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159        data death;
+160        	set follicular;
+161        	event = (cens = 2);
+162        	type = 2;
+163        run;
+
+NOTE: There were 100 observations read from the data set WORK.FOLLICULAR.
+NOTE: The data set WORK.DEATH has 100 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+164
+165        data combine;
+166        	set failure death;
+167        run;
+
+NOTE: There were 100 observations read from the data set WORK.FAILURE.
+NOTE: There were 100 observations read from the data set WORK.DEATH.
+NOTE: The data set WORK.COMBINE has 200 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+168
+169        title "examine if the type specific hazard functions are proportional";
+170        proc lifetest data=combine plots = lls;
+171        	time dftime*event(0);
+172        	strata type;
+173        run;
+NOTE: The LOGLOG transform is used to compute the confidence limits for the quartiles of the survivor distribution. To suppress using this transform, specify CONFTYPE=LINEAR in the PROC LIFETEST statement.
+NOTE: PROCEDURE LIFETEST used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+174
+175        /*comments to be deleted*/
+176        /*curve for death is lower than the curve for failure, i.e.
+177        the event time to death is longer than the failure*/
+178
+179
+180        /*Examine the smoothed hazard plots using the kernel smoothing option*/
+181        title "examine the smoothed hazard plots using the kernel smoothing option";
+182        proc lifetest data=combine plots = H(BW = 10);
+183        	time dftime*event(0);
+184        	strata type;
+185        run;
+NOTE: The LOGLOG transform is used to compute the confidence limits for the quartiles of the survivor distribution. To suppress using this transform, specify CONFTYPE=LINEAR in the PROC LIFETEST statement.
+NOTE: PROCEDURE LIFETEST used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+186
+187        /*comments to be deleted*/
+188        /*the sharp increase in the hazard for death can be disregarded, since standard error becomes large
+189        at larger points in time*/
+190        /*as expected, the hazard for death before relapse is lower than the failure to treatment*/
+191
+192        /*a parametric test proposed by Cox and Oakes(1984) for testing the proportional hazard hypothesis*/
+193        title "a parametric test proposed by Cox and Oakes for testing the proportional hazard hypothesis";
+194        proc logistic data=follicular;
+195        	where cens NE 0;
+196        	/*only two event types, do not really need glogit option here*/
+197        	model cens = dftime / link = glogit;
+198        run;
+NOTE: PROC LOGISTIC is fitting the generalized logit model. The logits modeled contrast each response category against the reference category (cens=2).
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 82 observations read from the data set WORK.FOLLICULAR.
+      WHERE cens not = 0;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199
+200        /*comments to be deleted*/
+201        /*effect of event time is highly significant, indicating a rejection of the proportionality hypothesis*/
+202        /*it tells us that the hazard for treatment failur increases more slowly with time than
+203        the hazard for death before relapse. Specifically the ratio decrease by about 100(1 - exp(-0.1817)) = 16.7%
+204        each year. This matches the plot above*/
+205
+206
+207        /*Covariate effects via cox models*/
+208
+209        /*look at whether the effects of covariates are the same or different across event types by fitting a Cox
+210        model to each type.*/
+211
+212        data follicular2;
+213        	set follicular;
+214        	if ch = 'Y' then chemo = 1;
+215        	else chemo = 0;
+216        /*in fact all rt = 'Y' so we could not test its effect*/
+217        /*	if rt = 'Y' then radio = 1;*/
+218        /*	else radio = 0;*/
+219        run;
+
+NOTE: There were 100 observations read from the data set WORK.FOLLICULAR.
+NOTE: The data set WORK.FOLLICULAR2 has 100 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+220
+221        /*using age as a continuous covariate*/
+222        /*proc phreg data=follicular2;*/
+223        /*	class clinstg(ref = '1') chemo(ref = '0');*/
+224        /*	model dftime*cens(0) = age hgb clinstg chemo;*/
+225        /*run;*/
+226
+227        /*taking a as an indicator of age > 65*/
+228        /*here we treat all event types the same*/
+229        title "covariates effect via cox model: treating all event types as the same";
+230        proc phreg data=follicular2;
+231        	class a(ref = '0') clinstg(ref = '1') chemo(ref = '0');
+232        	model dftime*cens(0) = a hgb clinstg chemo;
+233        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+234        /*comments to be deleted:*/
+235        /*age group and clinical stage have  highly significant effect on treatment failure.
+236        chemotherapy is marginally significant. Patients who are older than 65 at entry have about twice the risk
+237        of having a treatment failure. Patients who are at clinical stage 2 at entry have about 50% more risk
+238        of having a treatment failure(no resopnse, relapse or death before relapse). Patients having chemotherapy
+239        have about 25% reduced risk of having experiencing a treatment failure. The global test for regression coefficients
+240        suggest that there are defintely some effect from these covariates(p value around 0.001).*/
+241
+242        title "consider only event of interest";
+243        proc phreg data=follicular2;
+244        	class a(ref = '0') clinstg(ref = '1') chemo(ref = '0');
+245        	model dftime*cens(0, 2) = a hgb clinstg chemo;
+246        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+247        /*or equivalently*/
+248        proc phreg data=follicular2;
+249        	class a(ref = '0') clinstg(ref = '1') chemo(ref = '0');
+250        	model dftime*evcens(0) = a hgb clinstg chemo;
+251        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+252
+253        /*comments to be deleted:*/
+254        /*age group and clinical stage have highly sigificant effect on event of interest, i.e.
+255        no response or relapse. chemotherapy is marginally significant. Patients who are older than 65 have about
+256        50% more risk of having no response or relapse, patients who are at clinical stage 2 have about 60% more risk of
+257        having no response or relapse. Patients having chemotherapy have about 30% reduced risk of having no response or
+258        relapse. The global test for regression coefficients still tell covariates effect are significant (p value <0.001)*/
+259
+260        title "consider the competing risk as event";
+261        proc phreg data=follicular2;
+262        	class a(ref = '0') clinstg(ref = '1') chemo(ref = '0');
+263        	model dftime*cens(0, 1) = a hgb clinstg chemo;
+264        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+265        /*or equivalently*/
+266        proc phreg data=follicular2;
+267        	class a(ref = '0') clinstg(ref = '1') chemo(ref = '0');
+268        	model dftime*crcens(0) = a hgb clinstg chemo;
+269        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+270        /*comments to be deleted*/
+271        /*only age group has significant effect on death before relapse. It tells that patients above age of 65
+272        have about 6.5 times the risk of death before relapse than patients who are under 65.*/
+273        /*This is not surprising to see. Since we are looking at death before relapse, covariates reflecting
+274        the condition of  cell-lymphoma should not be directly contributing to the death. Age is a significant here because
+275        older peole in general sustain high risk of death due to other causes.*/
+276
+277        /*comments to be deleted*/
+278        /*coefficients can differ greatly across different event types. But perhaps these differences are merely the result of
+279        random variation.[cite allison here]. What we need is a test of null hypothesis beta_j = beta for all j, where beta_j
+280        is the vector of coefficients for event type j.A test statistic is readly constructed from output given by proc phreg.
+281        For each model, proc phreg reports -2*log-likelihood(for the model with covariates). For the three models we just estimated
+282        the values are:
+283        All types combined: 3888.993
+284        event of interest(no response or relapse): 3140.689
+285        competing risk(death before relapse): 719.480
+286        The sume of event types is 3140.689 + 719.480 = 3860.169
+287        The difference between the sum and the all types combined is
+288        3888.993 - 3860.169 = 28.824, which is the likelihood ratio chi square statistic for the null hypothesis
+289        degrees of freedom is (4 + 4)(from 2 seperate models) - (4)(from the combined model) = 4*/
+290
+291        title "test for beta_j = beta cross all j";
+292        data test;
+293        	p = 1 - CDF('CHISQUARE', 28.824, 4);
+294        run;
+
+NOTE: The data set WORK.TEST has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+295
+296        proc print data=test;
+297        run;
+
+NOTE: There were 1 observations read from the data set WORK.TEST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+298
+299        /*comments to be deleted:*/
+300        /*p value <0.0001 and we reject the null hypothesis that the coefficients are all equal across event types.*/
+301        /*the results are not surprising because death before relapse is unlikely to have the same determinants as
+302        no response or relapse.*/
+303        /*three quick comments here:
+304        1: Above test is valid based on the breslow method of handling ties. If other methods are used, for example, efron
+305        we need to use the combine dataset created earlier, and stratify on the event type. detail see allison
+306        2. If somehow the above test ended up fail to reject, the the next test we would be interested in is to see whether
+307        beta = 0 or not. Then we can go back to look at the global test for beta = 0 when we consider all event types together.
+308        3. we can construct test statistics for hypothesis about coeffieicnets for specific covariates.
+309
+310        For age group:
+311        (0.41908- 1.87145)^2/([0.13567]^2 + [0.26520]^2) = 23.77102
+312        For hgb::
+313        (0.00230 - 0.00162)^2/((0.00406)^2 + (0.00812)^2)= 0.0056
+314        For clinical stage:
+315        (0.48191 - 0.21985)^2/((0.13095)^2 + (0.28336)^2)= 0.7048
+316        For chemotherapy:
+317        (-0.32457+ 0.09558)^2/((0.16639)^2 + (0.35714)^2)= 0.3378
+318        */
+319        /*quick comment here for the test above, some may be tempted to ask that we may need a covariance term on the denominator
+320        of test statistic, since we do not have independent groups here (we are using all 541 patients in both models).
+321        However it is not an issue here, since the likelihood function fctors into distinct likelihood for each event
+322        type, and the parameter estimates for each event type are asymptotically independent of the parameter estimates for all
+323        other event types.(cite Allison)*/
+324        title "test for individual regression coefficient between models";
+325        data test2;
+326        	p1 = 1 - CDF('CHISQUARE', 23.7102, 1);
+327        	p2 = 1 - CDF('CHISQUARE', 0.0056, 1);
+328        	p3 = 1 - CDF('CHISQUARE', 0.7048, 1);
+329        	p4 = 1 - CDF('CHISQUARE', 0.3378, 1);
+330        run;
+
+NOTE: The data set WORK.TEST2 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+331
+332        proc print data=test2;
+333        run;
+
+NOTE: There were 1 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+334        /*comments to delete*/
+335        /*we have significant statistical justification for conclude that the coefficients for age group are different
+336        between the two models*/
+337        /*for other three covariates, we do not have enough evidence to support the conclusion that the coefficients are
+338        different.(p values: <0.0001, 0.94, 0.40, 0.56)*/
+339        /*we may want to further test whether the three covariates are equal to 0, given that we found no reason to reject that
+340        they are different in the two models*/
+341        /*For hgb:
+342        0.3196 + 0.0399 = 0.3595
+343        For clinical stage:
+344        13.5429 + 0.6020 = 14.1449
+345        For chemotherapy:
+346        3.8049 + 0.0716 = 3.8765*/
+347        title "test for individual regression coefficients to see if they are 0";
+348        data test3;
+349        	p1 = 1 - CDF('CHISQUARE', 0.3595, 2);
+350        	p2 = 1 - CDF('CHISQUARE', 14.1449, 2);
+351        	p3 = 1 - CDF('CHISQUARE', 3.8765, 2);
+352        run;
+
+NOTE: The data set WORK.TEST3 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+353        proc print data=test3;
+354        run;
+
+NOTE: There were 1 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+355        /*the p values are (0.84, <0.001, 0.14)*/
+356        /*so we fail to reject that the coefficients for hgb and chemotherapy are 0, and reject the null hypothesis that
+357        the coefficient for clinical stage is 0.*/
+358
+359
+360
+361        /*Accelerated Failure Time Models*/
+362
+363        /*exclude covariates that are not significant in any of those previous cox model*/
+364
+365        /*exponential model*/
+366        title "exponential model for event of interest";
+367        proc lifereg data=follicular2;
+368        	model dftime*evcens(0) = a clinstg/dist = exponential;
+369        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+370        title "exponential model for competing risk";
+371        proc lifereg data=follicular2;
+372        	model dftime*crcens(0) = a clinstg/dist = exponential;
+373        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+374
+375        /*weibull model*/
+376        title "weibull model for event of interest";
+377        proc lifereg data=follicular2;
+378        	model dftime*evcens(0) = a clinstg/dist = weibull;
+379        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+380        title "weibull model for competing risk";
+381        proc lifereg data=follicular2;
+382        	model dftime*crcens(0) = a clinstg/dist = weibull;
+383        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+384
+385        /*generalized gamma model*/
+386        title "generalized gamma model for event of interest";
+387        proc lifereg data=follicular2;
+388        	model dftime*evcens(0) = a clinstg/dist = gamma;
+389        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           5.60 seconds
+      cpu time            5.61 seconds
+      
+
+390        title "generalized gamma model for competing risk";
+391        proc lifereg data=follicular2;
+392        	model dftime*crcens(0) = a clinstg/dist = gamma;
+393        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           6.65 seconds
+      cpu time            6.66 seconds
+      
+
+394
+395        /*log normal model*/
+396        title "log normal model for event of interest";
+397        proc lifereg data=follicular2;
+398        	model dftime*evcens(0) = a clinstg/dist = lnormal;
+399        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+400        title "log normal model for competing risk";
+401        proc lifereg data=follicular2;
+402        	model dftime*crcens(0) = a clinstg/dist = lnormal;
+403        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+404
+405        /*log logistic model*/
+406        title "log logistic model for event of interest";
+407        proc lifereg data=follicular2;
+408        	model dftime*evcens(0) = a clinstg/dist = llogistic;
+409        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+410        title "log logistic model for competing risk";
+411        proc lifereg data=follicular2;
+412        	model dftime*crcens(0) = a clinstg/dist = llogistic;
+413        run;
+NOTE: Algorithm converged.
+NOTE: PROC LIFEREG iterated until a Newton-Raphson step changed no estimate by CONVERGE=1E-8. SAS 9.4 stops earlier by
+      default. Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS 9.4
+      method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+414
+415        /*comment to be deleted:*/
+416        /*a table for -2log-likelihood:
+417        				event of interest		competing risk
+418        exponential        1825.207          	  436.588
+419        weibull 		   1673.698               415.013
+420        gamma			   1673.695               413.606
+421        lognormal		   1700.212               425.910
+422        log logistic       1673.949               419.122
+423        */
+424        /*a table for AIC
+425        				event of interest        competing risk
+426        exponential		   1831.207			      442.588
+427        weibull			   1681.698				  423.013
+428        gamma			   1683.695				  423.606
+429        lognormal		   1708.212				  433.910
+430        log logistic	   1681.949				  427.122
+431        */
+432        /*a table for BIC
+433        				 event of iterest		 competing risk
+434        exponential		   1844.087			      455.468
+435        weibull			   1698.872				  440.187
+436        gamma			   1705.162				  445.073
+437        lognormal		   1725.386				  451.083
+438        log logistic	   1699.122				  444.296
+439        */
+440
+441        /*comments to be deleted
+442        For events of interest(relapse or no response to treatment)
+443        exponential model should be rejected. The test on scale = 1 has a highly significant p value(<0.0000001)
+444        , also the confidence interval for the scale parameter from the output of weibull model is (1.6147, 1.9965) which does
+445        not include 1.
+446        The goodness of fit test between weibull and generalized gamma has a chi-square test statistic with degree of freedom 1:
+447        (1673.698 - 1673.695) = 0.003, which gives a p value of 0.96
+448        and it highly insignificant. Among all 5 models the weibull model has the smallest AIC
+449        and BIC value as well. So we will be in favor of using Weibull model here.*/
+450        /*comments to be deleted
+451        For competing risk(death before relapse)
+452        exponential model should also be reject. The test on sclae = 1 has a highly significant p value(<0.0000001),
+453        also the confidence interval for the scale parameter form the output of weibull model is (0.5451, 0.7621), which does not
+454        include 1.
+455        The goodness of fit test between weibull and generalized gamma has a chi-square test statistic with degree of freedom 1:
+456        (415.013 - 413.606) = 1.407, which gives a p value of 0.24 and is not significant. So between weibull and generalized gamma
+457        we are in favor of Weibull. Also weibull model has the smallest AIC and BIC among all five models, so clearly we will be
+458        in favor of weibul model here.*/
+459
+460        /*For the event of interest scale parameter estimate is 1.796, using the transformation 1/(1.796)- 1 = -0.44, we got
+461        the coefficient of log t in the equivalent proportional hazards model. This result indicate that the hazard of treatment
+462        failure(relapse or no response) decreases with time . On the othe hand, for death before relapse, we got
+463        1/0.6445 - 1 = 0.55 and it indicates that the hazard of death without relapse increases with time.*/
+464
+465        /*the next step is to construct tests of hypothesis about equality of coefficients across different type of events
+466        we could have used the same approach as in cox model to test on the individual coefficients. But we take a different
+467        approach here instead. For theoretical model, see 225 Allison*/
+468
+469        title "test of difference on regression coefficients between models";
+470        data follicular3;
+471        	set follicular2;
+472        	ldftime = log(dftime);
+473        run;
+
+NOTE: There were 100 observations read from the data set WORK.FOLLICULAR2.
+NOTE: The data set WORK.FOLLICULAR3 has 100 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+474        proc logistic data=follicular3;
+475        	where cens = 1 OR cens = 2;
+476        	class a(ref = '0')/param = glm;
+477        	/*specify the death as reference category, so the event of interest is in the event category*/
+478        	model cens(ref = '2') = ldftime a clinstg;
+479        run;
+NOTE: PROC LOGISTIC is modeling the probability that cens=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 82 observations read from the data set WORK.FOLLICULAR3.
+      WHERE cens in (1, 2);
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+480        /*comments to be deleted*/
+481        /*we can interpret each of the coefficients in the output as an estimate of the difference between corresponding
+482        coefficients in the two Weibull models. There are highly sigificant differences in the coefficients for age group,
+483        log of time from diagnosis to first failure(no response, relapse or death). The test for ldftime is equivalent to
+484        a test of whether the scale parameters are the same in the accelerated failure time version of the model
+485        The null hypothesis that all the corresponding coefficients are equal in the two Weibull models is equivalent to the hypothesis that all the
+486        coefficients in the implied logit model are 0. That hypothesis is rejected if we look at the output.*/
+487
+488        /*Other Approach*/
+489
+490        /*the issue of non-independence between different types of events*/
+491
+492        /*1. Conditional Process Approach*/
+493        /*P(T = t, J = j) = P(T = t)P(J = j|T = t)*/
+494
+495        /*Step 1. For the second term (the conditional probability), we could use the logistic model from above*/
+496        /*Given that event happens (either no response or relapse, or death before response), the patients above age 65
+497        only has about 25% odds of experiencing event of interest, */
+498
+499        /*Step 2. We still need a model for timing of event*/
+500        /*here we also removed chemo and hgb which are not significant in some of those previous models*/
+501        proc phreg data=follicular2;
+502        	class a(ref = '0') clinstg(ref = '1');
+503        	model dftime*cens(0) = a clinstg;
+504        run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+505        /*comments to be deleted:*/
+506        /*from the output, we can interpret that patients who are above age 65 have about twice as much risk of
+507        experiencing treatment failure(by means of either no response or relapse, or death before relapse).
+508        also, patients who are at clinical stage 2 have about 50% more risk of experiencing treatment failure.*/
+509

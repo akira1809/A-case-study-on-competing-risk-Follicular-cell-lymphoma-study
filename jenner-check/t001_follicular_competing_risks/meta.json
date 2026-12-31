@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_follicular_competing_risks",
+  "source_file": "code/follicular_analysis_submit.sas",
+  "source_blob_sha": "bf6c72a2bd93ad8c9cd2f01d92dc4392e6d3b8cf",
+  "source_commit": "da4fe9652c83cdd6803baa1ff559385ee377887b",
+  "notes": "Full competing-risks analysis (LIFETEST, LOGISTIC, PHREG, LIFEREG). The libname to C:\\akira\\data was replaced by an inline datalines block holding the first 100 rows of data/follic.txt; the dm statement and the %CUMINCID call (macro not in repo) were omitted; analysis steps unchanged."
+}
